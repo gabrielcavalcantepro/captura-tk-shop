@@ -1604,6 +1604,7 @@
           fetch(CONFIG.webhook, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ tipo: 'captura', id, dados: { ...d, 'WhatsApp': f.length < 12 ? '55' + f : f, 'Origem do anúncio': o } }) }).catch(() => { })
         }
         (window.dataLayer = window.dataLayer || []).push({ event: 'lead_tiktok_shop' });
+        window.fbq?.('track', 'Lead');
         $('okt').textContent = `Tudo certo, ${v.nome.split(' ')[0]}. Falta só um passo.`; $('fw').hidden = true; $('ok').hidden = false; $('okt').focus({ preventScroll: true }); $('contato').scrollIntoView({ block: 'nearest' })
       };
       $('volta').onclick = () => { $('ok').hidden = true; $('fw').hidden = false; $('nome').focus() };
